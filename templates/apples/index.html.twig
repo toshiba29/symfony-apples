@@ -1,0 +1,58 @@
+{% block javascripts %}
+    {{ encore_entry_script_tags('apple') }}
+{% endblock %}
+
+<div>
+    <h1>Яблоки</h1>
+
+    <p>
+        <a href="{{ path('apple_create') }}" class='btn btn-success'>Найти яблоки на дереве</a>
+        <a href="{{ path('apple_fall') }}" class='btn btn-success'>Потрясти дерево</a>
+        <a href="{{ path('apple_delete') }}" class='btn btn-danger'>Убрать испорченные яблоки</a>
+    </p>
+
+    {% if (pagination.totalItemCount > 0) %}
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Цвет</th>
+                    <th>Состояние</th>
+                    <th>Съедено</th>
+                    <th>Дата созревания</th>
+                    <th>Дата падения</th>
+                    <th>Откусить</th>
+                    <th>Сорвать</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for apple in pagination %}
+                    <tr>
+                        <td>{{ apple.id }}</td>
+                        <td style="background-color: {{ apple.color }}">{{ apple.color }}</td>
+                        <td>    
+                            <span id="condition_{{ apple.id }}">{{ apple.fall|apple_condition_text }}</span>
+                        </td>
+                        <td><span id="eatPercent_{{ apple.id }}">{{ apple.eatPercent|number_format(2) }} %</span></td>
+                        <td>{{ apple.growUp| format_datetime(locale='ru') }}</td>
+                        <td><span id="fall_{{ apple.id }}">{{ apple.fall === null ? 'Не упало' : apple.fall| format_datetime(locale='ru') }}</span></td>   
+                        <td><input type="number" min="0" max="100" value="0"  id="biteOff_{{ apple.id }}" class="eatPercent" data-id="{{ apple.id }}"></td>
+                        <td>
+                            {% if (apple.fall is same as(null)) %}
+                                <button class="pickApple" id="pick_{{ apple.id }}" data-id="{{ apple.id }}">Сорвать это яблоко</button>
+                            {% else %}
+                                Яблоко уже сорвано
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="navigation">
+            {{ knp_pagination_render(pagination) }}
+        </div>
+    {% else %}
+        <p>Яблок пока нет.</p>
+    {% endif %}
+</div>
