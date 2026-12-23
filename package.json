@@ -17,6 +17,7 @@
         "build": "encore production --progress"
     },
     "dependencies": {
+        "bootstrap": "^5.3.9",
         "jquery": "^4.1.0"
     }
 }

@@ -1,7 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block title %}Яблоки{% endblock %}
 {% block javascripts %}
+    {{ parent() }}
     {{ encore_entry_script_tags('apple') }}
 {% endblock %}
-
+{% block body %}
 <div>
     <h1>Яблоки</h1>
 
@@ -56,3 +59,4 @@
         <p>Яблок пока нет.</p>
     {% endif %}
 </div>
+{% endblock %}
