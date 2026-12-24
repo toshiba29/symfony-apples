@@ -53,24 +53,14 @@ class AppleService
         $this->em->flush();
     }
 
-    public function eat(Apples $apple, $id, $eatPercent)
+    public function eat(Apples $apple, int $id, mixed $eatPercent): array
     {
-        $eatPercent = $apple->getEatPercent() + $eatPercent;
-        if ($eatPercent < 0 || $eatPercent > 100) {
+        if (!is_numeric($eatPercent) || round((float) $eatPercent, 2) <= 0) {
             return [
-                'message' => 'Ну и как вы себе это представляете?',
+                'message' => 'Укажите размер укуса больше нуля.',
                 'eat_percent' => $apple->getEatPercent(),
                 'id' => $id,
                 'status' => 'error'];
-        }
-        if ($eatPercent == 100) {
-            $this->em->remove($apple);
-            $this->em->flush();
-            return [
-                'message' => 'Вы съели яблоко полностью!',
-                'eat_percent' => $eatPercent,
-                'id' => $id,
-                'status' => 'success'];   
         }
         if ($apple->getFall() === null) {
             return [
@@ -86,9 +76,29 @@ class AppleService
                 'id' => $id,
                 'status' => 'error'];
         }
-        $apple->setEatPercent($eatPercent);
+
+        $eatPercent = round((float) ($apple->getEatPercent() ?? 0) + (float) $eatPercent, 2);
+        if ($eatPercent > 100) {
+            return [
+                'message' => 'Ну и как вы себе это представляете?',
+                'eat_percent' => $apple->getEatPercent(),
+                'id' => $id,
+                'status' => 'error'];
+        }
+        if ($eatPercent == 100) {
+            $this->em->remove($apple);
+            $this->em->flush();
+
+            return [
+                'message' => 'Вы съели яблоко полностью!',
+                'eat_percent' => $eatPercent,
+                'id' => $id,
+                'status' => 'success'];
+        }
+
+        $apple->setEatPercent(number_format($eatPercent, 2, '.', ''));
         $this->em->flush();
-        if ($apple->getEatPercent() == $eatPercent) {
+        if ((float) $apple->getEatPercent() == $eatPercent) {
             return [
                 'message' => 'Приятного аппетита!',
                 'eat_percent' => $eatPercent,

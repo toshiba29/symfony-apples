@@ -43,7 +43,7 @@ services:
     volumes:
       - database_data:/var/lib/mysql:rw
     ports:
-      - "3306:3306"   # только если нужно подключаться снаружи (DBeaver и т.п.)
+      - "3306:3306" # только если нужно подключаться снаружи (DBeaver и т.п.)
 # Mercure is installed as a Caddy module, prevent the Flex recipe from installing another service
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###

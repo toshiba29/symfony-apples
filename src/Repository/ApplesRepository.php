@@ -18,7 +18,7 @@ use Doctrine\Persistence\ManagerRegistry;
 class ApplesRepository extends ServiceEntityRepository
 {
     public const APPLES_PER_PAGE = 10;
-   
+
     
     public const FALL_COUNT_MAX = 5;
 
@@ -72,7 +72,7 @@ class ApplesRepository extends ServiceEntityRepository
     {
         $query = $this->findByFieldsQuery($request);
 
-         return (new OffsetPaginator())->paginate(
+        return (new OffsetPaginator())->paginate(
             $query,
             new Window($offset * self::APPLES_PER_PAGE, self::APPLES_PER_PAGE),
         );
@@ -101,21 +101,19 @@ class ApplesRepository extends ServiceEntityRepository
         return true;
     }
 
-    public function findFreshAppleIds(int $limit): array
+    public function findFreshAppleIds(): array
     {
-    return $this->createQueryBuilder('a')
-        ->select('a.id')
-        ->where('a.fall IS NULL')
-        ->orderBy('a.id', 'ASC') // просто стабильный порядок, рандом сделаем в PHP
-        ->setMaxResults($limit)
-        ->getQuery()
-        ->getSingleColumnResult();
+        return $this->createQueryBuilder('a')
+            ->select('a.id')
+            ->where('a.fall IS NULL')
+            ->getQuery()
+            ->getSingleColumnResult();
     }
 
     public function fall()
     {
         $fallCount = mt_rand(1, self::FALL_COUNT_MAX);
-        $ids = $this->findFreshAppleIds($fallCount * 3); // с запасом, чтобы перемешать
+        $ids = $this->findFreshAppleIds();
         shuffle($ids);
         $ids = array_slice($ids, 0, $fallCount);
 

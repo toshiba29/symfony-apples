@@ -26,6 +26,7 @@ RUN <<-EOF
 		@composer \
 		apcu \
 		intl \
+		xml \
 		opcache \
 		pdo_mysql \
 		zip

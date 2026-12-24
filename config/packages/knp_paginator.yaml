@@ -11,5 +11,5 @@ knp_paginator:
         page_out_of_range: ignore
         wrap_queries: false
     template:
-        pagination: '@KnpPaginator/Pagination/twitter_bootstrap_v4_pagination.html.twig'
-        sortable: '@KnpPaginator/Pagination/sortable_link.html.twig'
+        pagination: "@KnpPaginator/Pagination/twitter_bootstrap_v4_pagination.html.twig"
+        sortable: "@KnpPaginator/Pagination/sortable_link.html.twig"
