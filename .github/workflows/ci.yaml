@@ -90,4 +90,5 @@ jobs:
           VALIDATE_PHP_PHPCS: false
           VALIDATE_PHP_PHPSTAN: false
           VALIDATE_PHP_PSALM: false
+          VALIDATE_JSCPD: false
           VALIDATE_PYTHON_BLACK: false

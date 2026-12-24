@@ -26,7 +26,7 @@ class Apples
 
     #[ORM\Column(type: Types::DECIMAL, precision: 5, scale: 2, nullable: true)]
     private ?string $eat_percent = null;
-   
+
 
     public function getId(): ?int
     {

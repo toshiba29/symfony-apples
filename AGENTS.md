@@ -28,7 +28,7 @@ Messenger, Scheduler, RateLimiter, Workflow... Usually there is one, and
   arguments of an action. These attributes deserialize and validate the data,
   unlike `json_decode()`.
 - `.env` is committed and contains default values only. Secrets go in
-  `.env.local`, which is ignored by git, or in the vault
+  `.env.local`, which is ignored by Git, or in the vault
   (`bin/console secrets:set`).
 
 ## Running the app
@@ -101,8 +101,8 @@ the app write boilerplate, in Symfony or in any other package:
   posting anything, since it is published under the name of the person you
   work for.
 - Report security issues privately, as the security policy of the project says,
-  never in a public issue. For Symfony, see
-  https://symfony.com/doc/current/contributing/code/security.html.
+  never in a public issue. For Symfony, see the
+  [security policy](https://symfony.com/doc/current/contributing/code/security.html).
 
 ## Look it up
 
@@ -121,5 +121,5 @@ The application can tell what exists:
   or removed. Read the sections of the recent versions before you use a
   component;
 - the source and the docblocks in `vendor/`;
-- https://symfony.com/doc/current/, switched to the version of `composer.json`
-  when it differs.
+- [Symfony documentation](https://symfony.com/doc/current/), switched to the
+  version of `composer.json` when it differs.

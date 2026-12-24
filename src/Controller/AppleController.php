@@ -27,7 +27,7 @@ final class AppleController extends AbstractController
         return $this->render('apples/index.html.twig', compact('pagination'));
     }
 
-     #[Route('/apple/create', name: 'apple_create')]
+    #[Route('/apple/create', name: 'apple_create')]
     public function create(AppleService $appleService): RedirectResponse
     {
         $appleService->create();

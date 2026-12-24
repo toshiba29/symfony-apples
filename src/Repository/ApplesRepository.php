@@ -18,7 +18,7 @@ use Doctrine\Persistence\ManagerRegistry;
 class ApplesRepository extends ServiceEntityRepository
 {
     public const APPLES_PER_PAGE = 10;
-   
+
     
     public const FALL_COUNT_MAX = 5;
 
@@ -72,7 +72,7 @@ class ApplesRepository extends ServiceEntityRepository
     {
         $query = $this->findByFieldsQuery($request);
 
-         return (new OffsetPaginator())->paginate(
+        return (new OffsetPaginator())->paginate(
             $query,
             new Window($offset * self::APPLES_PER_PAGE, self::APPLES_PER_PAGE),
         );
